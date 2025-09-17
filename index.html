@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Prompt Builder PWA</title>
+  <meta name="description" content="Lekki builder promptów z eksportem do JSON (PWA)." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="icon" href="icons/icon-192.png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>🧰 Prompt Builder</h1>
+    <button id="installBtn" class="btn secondary" hidden>➕ Zainstaluj</button>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Nowy prompt</h2>
+      <form id="promptForm">
+        <div class="grid">
+          <label>Id
+            <input type="text" id="id" placeholder="prompt_001" required />
+          </label>
+          <label>Rola
+            <select id="role">
+              <option value="user">user</option>
+              <option value="system">system</option>
+              <option value="assistant">assistant</option>
+            </select>
+          </label>
+        </div>
+
+        <label>Instrukcja
+          <textarea id="instruction" rows="3" placeholder="Opisz główne polecenie..."></textarea>
+        </label>
+
+        <label>Kontekst
+          <textarea id="context" rows="3" placeholder="Styl, długość, ograniczenia..."></textarea>
+        </label>
+
+        <details class="expander">
+          <summary>Zaawansowane → Oczekiwany wynik</summary>
+          <div class="grid">
+            <label>Format
+              <input id="out_format" type="text" placeholder="paragraph | list | table | json" />
+            </label>
+            <label>Styl
+              <input id="out_style" type="text" placeholder="formal | simple | academic | technical" />
+            </label>
+            <label>Długość
+              <input id="out_length" type="text" placeholder="short | medium | long | N zdań" />
+            </label>
+            <label>Źródła?
+              <select id="out_sources">
+                <option value="false">false</option>
+                <option value="true">true</option>
+              </select>
+            </label>
+          </div>
+        </details>
+
+        <details class="expander">
+          <summary>Ograniczenia</summary>
+          <div class="grid">
+            <label>Unikaj (CSV)
+              <input id="avoid" type="text" placeholder="np. zbyt techniczne definicje" />
+            </label>
+            <label>Muszą się znaleźć (CSV)
+              <input id="must_include" type="text" placeholder="np. pełna nazwa podatku" />
+            </label>
+          </div>
+        </details>
+
+        <details class="expander">
+          <summary>Metadane</summary>
+          <div class="grid">
+            <label>Język
+              <input id="meta_language" type="text" placeholder="pl | en" />
+            </label>
+            <label>Domena
+              <input id="meta_domain" type="text" placeholder="tax law | marketing..." />
+            </label>
+            <label>Wersja
+              <input id="meta_version" type="text" placeholder="1.0" />
+            </label>
+          </div>
+        </details>
+
+        <div class="actions">
+          <button type="button" id="previewBtn" class="btn">Podgląd JSON</button>
+          <button type="button" id="downloadBtn" class="btn primary">Pobierz JSON</button>
+          <button type="reset" class="btn secondary">Wyczyść</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Podgląd</h2>
+      <pre id="preview" class="preview">Uzupełnij formularz i kliknij "Podgląd JSON".</pre>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>Made with ♥ • Offline-ready • GitHub Pages friendly</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
